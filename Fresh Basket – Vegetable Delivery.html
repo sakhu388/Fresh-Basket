@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fresh Basket – প্রতিদিনের তাজা সবজি</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f9f0;--surface:#fff;--text:#16301f;--muted:#4f6a57;--line:#dbe8d6;--brand:#14532d;--leaf:#2f8a3e;--tomato:#e0442a;--sun:#f6c744;--onbrand:#fff;--field:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a11;--surface:#16261a;--text:#e5f1e3;--muted:#a3bba8;--line:#27402c;--brand:#7fd08a;--leaf:#5fbf6e;--onbrand:#0e1a11;--field:#101e13;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a11;--surface:#16261a;--text:#e5f1e3;--muted:#a3bba8;--line:#27402c;--brand:#7fd08a;--leaf:#5fbf6e;--onbrand:#0e1a11;--field:#101e13;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Hind Siliguri",Arial,sans-serif;line-height:1.65;font-size:17px}
+a{color:inherit}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:12px}
+.logo{font-weight:700;font-size:21px;color:var(--brand);text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo svg{width:30px;height:30px}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto}
+nav ul a{text-decoration:none;color:var(--muted);font-weight:500;white-space:nowrap}
+nav ul a:hover{color:var(--brand)}
+.btn{display:inline-block;background:var(--brand);color:var(--onbrand);padding:12px 22px;border-radius:10px;font-weight:600;text-decoration:none;border:0;font:inherit;font-weight:600;cursor:pointer}
+.btn.alt{background:transparent;color:var(--brand);border:2px solid var(--brand)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.hero{padding:44px 0 36px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:36px;align-items:center}
+h1{font-size:clamp(34px,5.4vw,56px);line-height:1.2;margin:0 0 16px;color:var(--brand)}
+.hero p{color:var(--muted);font-size:19px;margin:0 0 24px;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:118px;gap:12px}
+.tile{border-radius:20px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile svg{width:78%;height:78%}
+.tile.big{grid-column:span 2;grid-row:span 2}
+.tile.big svg{width:68%;height:90%}
+@media (prefers-reduced-motion:no-preference){.tile{animation:pop .6s both}.tile:nth-child(2){animation-delay:.08s}.tile:nth-child(3){animation-delay:.16s}.tile:nth-child(4){animation-delay:.24s}.tile:nth-child(5){animation-delay:.32s}.tile:nth-child(6){animation-delay:.4s}.tile:nth-child(7){animation-delay:.48s}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.facts{background:var(--brand);color:var(--onbrand)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-top:22px;padding-bottom:22px}
+.facts b{display:block;font-size:20px}
+.facts span{opacity:.85;font-size:15px}
+section{padding:56px 0}
+h2{font-size:clamp(26px,3.6vw,36px);margin:0 0 8px;color:var(--brand)}
+.sub{color:var(--muted);margin:0 0 28px}
+.veg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.veg div{border-radius:18px;padding:14px 10px 12px;text-align:center;font-weight:600;color:#16301f}
+.veg svg{width:84px;height:84px;display:block;margin:0 auto 6px}
+.packs{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.pack{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.pack.best{border:2px solid var(--leaf)}
+.pack h3{margin:0 0 4px;font-size:19px}
+.pack .p{font-size:32px;font-weight:700;color:var(--brand)}
+.pack .p small{font-size:15px;color:var(--muted);font-weight:400}
+.pack ul{padding-left:18px;margin:10px 0 0;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;counter-reset:s}
+.step{border-left:4px solid var(--leaf);padding:4px 0 4px 16px}
+.step h3{margin:0 0 4px}
+.step::before{counter-increment:s;content:counter(s,bengali) ".";font-weight:700;color:var(--tomato);font-size:22px}
+.step p{margin:0;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.order{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+label{display:block;font-weight:600;margin-top:10px;font-size:15px}
+input,select{width:100%;padding:12px;margin-top:4px;border:1px solid var(--line);border-radius:10px;background:var(--field);color:var(--text);font:inherit}
+.panel .btn{width:100%;margin-top:16px}
+.stats{display:flex;gap:12px;margin-bottom:14px}
+.stats div{flex:1;background:var(--bg);border-radius:12px;padding:10px 14px}
+.stats b{display:block;font-size:24px;color:var(--brand)}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+.note{font-size:14px;color:var(--muted);margin:10px 0 0}
+#msg{min-height:1.5em;font-weight:600;color:var(--leaf);margin:10px 0 0}
+footer{background:var(--brand);color:var(--onbrand);padding:28px 0 36px;text-align:center}
+footer p{margin:4px 0}
+@media (max-width:800px){.hero .wrap,.order{grid-template-columns:1fr}.facts .wrap{grid-template-columns:1fr}nav ul{display:none}.mosaic{grid-auto-rows:100px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="tomato" viewBox="0 0 100 100"><circle cx="50" cy="57" r="35" fill="#e0442a"/><ellipse cx="38" cy="44" rx="9" ry="6" fill="#fff" opacity=".28" transform="rotate(-30 38 44)"/><path d="M50 26l-10-7 8 1 2-8 2 8 8-1-10 7z M50 26l-17 3 13 5z M50 26l17 3-13 5z" fill="#2f8a3e"/></symbol>
+<symbol id="carrot" viewBox="0 0 100 100"><path d="M34 34C46 28 58 36 62 46L24 90C20 80 22 56 34 34z" fill="#f28c28" transform="rotate(20 50 60)"/><path d="M40 52l8 3M34 66l8 3M46 44l6 2" stroke="#c4631a" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M66 36c4-14 12-20 20-22-2 10-6 18-14 24zM62 30c-2-12 0-20 6-26 4 10 2 18-2 26zM72 44c10-6 18-6 24-4-6 8-14 10-22 8z" fill="#2f8a3e"/></symbol>
+<symbol id="broccoli" viewBox="0 0 100 100"><rect x="42" y="56" width="16" height="36" rx="6" fill="#8bc34a"/><circle cx="32" cy="46" r="18" fill="#2f8a3e"/><circle cx="52" cy="34" r="22" fill="#38a047"/><circle cx="70" cy="48" r="18" fill="#2f8a3e"/><circle cx="50" cy="52" r="16" fill="#38a047"/></symbol>
+<symbol id="eggplant" viewBox="0 0 100 100"><path d="M64 18C86 30 84 62 62 82 46 96 22 94 18 78 14 62 34 58 44 44 52 32 54 22 64 18z" fill="#5b2a63"/><path d="M30 76c6 4 14 4 20-2" stroke="#fff" stroke-width="4" opacity=".25" stroke-linecap="round" fill="none"/><path d="M56 22c4-10 14-14 20-10-2 8-6 14-14 16 6 2 10 6 12 12-8 0-16-4-18-18z" fill="#2f8a3e"/></symbol>
+<symbol id="chili" viewBox="0 0 100 100"><path d="M24 24c18-6 52 4 56 42 2 14-8 22-12 22 6-24-6-42-44-44z" fill="#d62d20"/><path d="M24 24c-6 0-12-6-12-12 8 0 12 4 14 8z" fill="#2f8a3e"/><path d="M40 30c16 2 30 12 34 28" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="leaf" viewBox="0 0 100 100"><path d="M50 92C16 74 10 38 50 8c40 30 34 66 0 84z" fill="#2f8a3e"/><path d="M50 92V22M50 46l-14-12M50 60l16-14M50 72l-12-10" stroke="#a5d6a7" stroke-width="3" stroke-linecap="round" fill="none"/></symbol>
+<symbol id="pumpkin" viewBox="0 0 100 100"><ellipse cx="50" cy="58" rx="40" ry="32" fill="#f28c28"/><ellipse cx="50" cy="58" rx="22" ry="32" fill="#e5761a"/><ellipse cx="50" cy="58" rx="8" ry="32" fill="#f6a24a"/><path d="M48 28c0-8 2-12 8-16l4 4c-4 2-4 6-4 12z" fill="#4c7a2a"/></symbol>
+<symbol id="onion" viewBox="0 0 100 100"><path d="M50 14c4 14 36 22 36 52 0 18-16 26-36 26S14 84 14 66c0-30 32-38 36-52z" fill="#a0488c"/><path d="M50 18C36 40 32 70 46 92M50 18c14 22 18 52 4 74" stroke="#d8a0cc" stroke-width="3" fill="none"/><path d="M46 20c0-6 2-10 4-12 2 2 4 6 4 12z" fill="#c9a55a"/></symbol>
+<symbol id="potato" viewBox="0 0 100 100"><path d="M18 52C16 30 40 20 62 24c22 4 30 26 20 46C72 88 40 90 26 76 20 70 18 60 18 52z" fill="#c89b5e"/><circle cx="38" cy="44" r="3" fill="#8a6430"/><circle cx="60" cy="38" r="3" fill="#8a6430"/><circle cx="54" cy="62" r="3" fill="#8a6430"/><circle cx="72" cy="56" r="3" fill="#8a6430"/><circle cx="34" cy="64" r="3" fill="#8a6430"/></symbol>
+<symbol id="cucumber" viewBox="0 0 100 100"><rect x="30" y="6" width="40" height="88" rx="20" fill="#2f8a3e" transform="rotate(35 50 50)"/><rect x="42" y="14" width="8" height="70" rx="4" fill="#6fbf73" opacity=".6" transform="rotate(35 50 50)"/></symbol>
+<symbol id="basket" viewBox="0 0 100 100"><path d="M12 44h76l-8 44H20z" fill="#d9a05b"/><path d="M30 44c0-24 40-24 40 0" stroke="#a96c2c" stroke-width="6" fill="none"/><circle cx="38" cy="38" r="12" fill="#e0442a"/><circle cx="60" cy="36" r="12" fill="#2f8a3e"/></symbol>
+</defs>
+</svg>
+
+<nav><div class="wrap">
+<a class="logo" href="#top"><svg><use href="#basket"/></svg>Fresh Basket</a>
+<ul><li><a href="#veg">সবজি</a></li><li><a href="#pack">প্যাকেজ</a></li><li><a href="#how">কীভাবে কাজ করে</a></li><li><a href="#order">অর্ডার</a></li></ul>
+<a class="btn" href="#order">অর্ডার করুন</a>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<div>
+<h1>প্রতিদিনের তাজা সবজি, আপনার দোরগোড়ায়</h1>
+<p>বাজারে যাওয়ার ঝামেলা ছাড়াই প্রতিদিন সকালে বাছাই করা তাজা সবজি পৌঁছে যাবে আপনার বাসায়। আপনার বাজেট অনুযায়ী প্যাকেজ বেছে নিন।</p>
+<div class="cta"><a class="btn" href="#order">কাস্টমার হিসেবে যুক্ত হোন</a><a class="btn alt" href="#pack">প্যাকেজ দেখুন</a></div>
+</div>
+<div class="mosaic" aria-hidden="true">
+<div class="tile big" style="background:#fde1da"><svg><use href="#tomato"/></svg></div>
+<div class="tile" style="background:#fdebd3"><svg><use href="#carrot"/></svg></div>
+<div class="tile" style="background:#dcf0d4"><svg><use href="#broccoli"/></svg></div>
+<div class="tile" style="background:#e9d9ee"><svg><use href="#eggplant"/></svg></div>
+<div class="tile" style="background:#fff1c9"><svg><use href="#pumpkin"/></svg></div>
+<div class="tile" style="background:#d9efdc"><svg><use href="#leaf"/></svg></div>
+<div class="tile" style="background:#fbdcd8"><svg><use href="#chili"/></svg></div>
+</div>
+</div></header>
+
+<div class="facts"><div class="wrap">
+<div><b>প্রতিদিন সকালে ডেলিভারি</b><span>ঘুম থেকে উঠেই তাজা সবজি হাতের কাছে</span></div>
+<div><b>৳১০০ থেকে শুরু</b><span>দৈনিক প্যাকেজ, চাইলে নিজের মতো কাস্টম</span></div>
+<div><b>সাপ্তাহিক হিসাব</b><span>কত বকেয়া, কত পরিশোধ—সব পরিষ্কার</span></div>
+</div></div>
+
+<section id="veg"><div class="wrap">
+<h2>আমাদের তাজা সবজি</h2>
+<p class="sub">মৌসুম অনুযায়ী বাছাই করা সবজি প্যাকেজে থাকে।</p>
+<div class="veg">
+<div style="background:#fde1da"><svg><use href="#tomato"/></svg>টমেটো</div>
+<div style="background:#fdebd3"><svg><use href="#carrot"/></svg>গাজর</div>
+<div style="background:#dcf0d4"><svg><use href="#broccoli"/></svg>ব্রকলি</div>
+<div style="background:#e9d9ee"><svg><use href="#eggplant"/></svg>বেগুন</div>
+<div style="background:#fbdcd8"><svg><use href="#chili"/></svg>কাঁচা মরিচ</div>
+<div style="background:#d9efdc"><svg><use href="#leaf"/></svg>শাকসবজি</div>
+<div style="background:#fff1c9"><svg><use href="#pumpkin"/></svg>মিষ্টি কুমড়া</div>
+<div style="background:#f1dcec"><svg><use href="#onion"/></svg>পেঁয়াজ</div>
+<div style="background:#f3e5cf"><svg><use href="#potato"/></svg>আলু</div>
+<div style="background:#d6efd9"><svg><use href="#cucumber"/></svg>শসা</div>
+</div>
+</div></section>
+
+<section id="pack" style="background:var(--surface)"><div class="wrap">
+<h2>আপনার প্যাকেজ বেছে নিন</h2>
+<p class="sub">দৈনিক মূল্য নির্ধারিত, হিসাব হয় সাপ্তাহিক।</p>
+<div class="packs">
+<div class="pack"><h3>ছোট পরিবার</h3><div class="p">৳১০০ <small>/ প্রতিদিন</small></div><ul><li>২–৩ জনের জন্য</li><li>প্রয়োজনীয় সবজি</li></ul></div>
+<div class="pack best"><h3>মাঝারি পরিবার</h3><div class="p">৳১৫০ <small>/ প্রতিদিন</small></div><ul><li>৪–৫ জনের জন্য</li><li>সবজির বেশি বৈচিত্র্য</li></ul></div>
+<div class="pack"><h3>বড় পরিবার</h3><div class="p">৳২০০ <small>/ প্রতিদিন</small></div><ul><li>৬ জন বা তার বেশি</li><li>বেশি পরিমাণ ও বৈচিত্র্য</li></ul></div>
+<div class="pack"><h3>কাস্টম</h3><div class="p">আপনার ইচ্ছা</div><ul><li>নিজের দৈনিক মূল্য ঠিক করুন</li></ul></div>
+</div>
+</div></section>
+
+<section id="how"><div class="wrap">
+<h2>কীভাবে কাজ করে</h2>
+<p class="sub">তিনটি সহজ ধাপ।</p>
+<div class="steps">
+<div class="step"><h3>প্যাকেজ বেছে নিন</h3><p>দৈনিক ১০০, ১৫০, ২০০ টাকা বা নিজের মতো।</p></div>
+<div class="step"><h3>ঠিকানা জানান</h3><p>নাম, মোবাইল নম্বর ও বাসার ঠিকানা দিন।</p></div>
+<div class="step"><h3>প্রতিদিন সবজি পান</h3><p>সকালে সবজি পৌঁছে যাবে, সপ্তাহ শেষে হিসাব।</p></div>
+</div>
+</div></section>
+
+<section id="order" style="background:var(--surface)"><div class="wrap">
+<h2>অর্ডার ও কাস্টমার ব্যবস্থাপনা</h2>
+<p class="sub">নতুন কাস্টমার যোগ করুন এবং সাপ্তাহিক বকেয়া এক নজরে দেখুন।</p>
+<div class="order">
+<div class="panel">
+<label for="name">নাম</label><input id="name" placeholder="কাস্টমারের নাম" autocomplete="name">
+<label for="phone">মোবাইল নম্বর</label><input id="phone" type="tel" placeholder="মোবাইল নম্বর" autocomplete="tel">
+<label for="address">ঠিকানা</label><input id="address" placeholder="বাসার ঠিকানা" autocomplete="street-address">
+<label for="package">প্যাকেজ</label>
+<select id="package"><option value="100">৳১০০ / প্রতিদিন</option><option value="150">৳১৫০ / প্রতিদিন</option><option value="200">৳২০০ / প্রতিদিন</option><option value="custom">কাস্টম প্যাকেজ</option></select>
+<label for="price">কাস্টম দৈনিক মূল্য (প্রযোজ্য হলে)</label><input id="price" type="number" min="1" placeholder="যেমন: ১২০">
+<button class="btn" onclick="addCustomer()">কাস্টমার যুক্ত করুন</button>
+<p id="msg" role="status"></p>
+</div>
+<div class="panel">
+<div class="stats"><div><span>মোট কাস্টমার</span><b id="total">0</b></div><div><span>সাপ্তাহিক বকেয়া</span><b>৳<span id="due">0</span></b></div></div>
+<div class="tw"><table><thead><tr><th>নাম</th><th>ফোন</th><th>দৈনিক মূল্য</th><th>অবস্থা</th></tr></thead><tbody id="customers"></tbody></table></div>
+<p class="note">তালিকা শুধু এই ব্রাউজারে সংরক্ষিত থাকে।</p>
+</div>
+</div>
+</div></section>
+
+<footer><div class="wrap">
+<p><b>Fresh Basket</b></p>
+<p>প্রতিদিনের তাজা সবজি, আপনার দোরগোড়ায়</p>
+</div></footer>
+
+<script>
+var clients=[];
+try{clients=JSON.parse(localStorage.getItem("fb_clients")||"[]")}catch(e){clients=[]}
+function save(){try{localStorage.setItem("fb_clients",JSON.stringify(clients))}catch(e){}render()}
+function esc(v){return String(v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function addCustomer(){
+ var g=function(i){return document.getElementById(i)};
+ var name=g("name").value.trim(),phone=g("phone").value.trim(),address=g("address").value.trim();
+ var pack=g("package").value,price=pack==="custom"?Number(g("price").value):Number(pack);
+ var msg=g("msg");
+ if(!name||!phone||!address||!price||price<=0){msg.style.color="var(--tomato)";msg.textContent="সব তথ্য সঠিকভাবে পূরণ করুন।";return}
+ clients.push({id:Date.now(),name:name,phone:phone,address:address,price:price,active:true,paid:0});
+ save();
+ ["name","phone","address","price"].forEach(function(i){g(i).value=""});
+ msg.style.color="var(--leaf)";msg.textContent="কাস্টমার সফলভাবে যুক্ত হয়েছে।";
+}
+function render(){
+ document.getElementById("total").textContent=clients.length;
+ document.getElementById("due").textContent=clients.reduce(function(s,c){return s+(c.price*7-c.paid)},0);
+ document.getElementById("customers").innerHTML=clients.length?clients.map(function(c){return"<tr><td>"+esc(c.name)+"</td><td>"+esc(c.phone)+"</td><td>৳"+esc(c.price)+"</td><td>"+(c.active?"Active":"Inactive")+"</td></tr>"}).join(""):'<tr><td colspan="4">এখনও কোনো কাস্টমার নেই। বাঁ দিকের ফর্ম থেকে প্রথম কাস্টমার যোগ করুন।</td></tr>';
+}
+render();
+</script>
+</body>
+</html>
